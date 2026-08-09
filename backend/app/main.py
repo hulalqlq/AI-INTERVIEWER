@@ -3,7 +3,11 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.interview import router as interview_router
 
+from app.services.vector_store import ensure_index_built
 
+# Build the curriculum index on startup (optional)
+# This will run once when the app starts
+ensure_index_built()
 app = FastAPI(
     title="AI Technical Interviewer",
     description="Adaptive AI Technical Interview Agent",

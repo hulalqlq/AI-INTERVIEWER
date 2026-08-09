@@ -681,3 +681,7 @@ def interview(
 
         feedback=None
     )
+from app.services.vector_store import ensure_index_built
+
+# Inside the interview() function, before using search_curriculum:
+ensure_index_built()  # This ensures the index exists before searching

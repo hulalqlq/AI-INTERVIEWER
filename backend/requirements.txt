@@ -4,3 +4,5 @@ pydantic
 openai
 chromadb
 python-dotenv
+sentence-transformers
+torch
