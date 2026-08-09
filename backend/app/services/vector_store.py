@@ -3,20 +3,22 @@ from chromadb.utils import embedding_functions
 
 from app.services.data_loader import load_curriculum
 from app.services.curriculum_processor import curriculum_to_documents
+
+
+# --------------------------------------------------
 # Lazy-loaded ChromaDB setup
 # --------------------------------------------------
 
 def get_chroma_client():
     """Create a persistent ChromaDB client using /tmp on Render."""
     return chromadb.PersistentClient(
-        path="/tmp/chroma_db"  # /tmp is writable on Render
+        path="/tmp/chroma_db"
     )
 
 
 def get_embedding_function():
     """Use lightweight built-in embedding (no PyTorch/sentence-transformers)."""
-        return embedding_functions.DefaultEmbeddingFunction()
-    
+    return embedding_functions.DefaultEmbeddingFunction()
 
 
 def get_collection():
@@ -35,7 +37,7 @@ def get_collection():
 
 def build_curriculum_index():
     """Build the curriculum index in ChromaDB."""
-    collection = get_collection()  # Lazy-loaded
+    collection = get_collection()
 
     curriculum = load_curriculum()
     documents = curriculum_to_documents(curriculum)
@@ -79,7 +81,7 @@ def build_curriculum_index():
 
 def search_curriculum(query: str, n_results: int = 3):
     """Search the curriculum index for relevant content."""
-    collection = get_collection()  # Lazy-loaded
+    collection = get_collection()
     results = collection.query(
         query_texts=[query],
         n_results=n_results
