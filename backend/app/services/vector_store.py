@@ -3,9 +3,6 @@ from chromadb.utils import embedding_functions
 
 from app.services.data_loader import load_curriculum
 from app.services.curriculum_processor import curriculum_to_documents
-
-
-# --------------------------------------------------
 # Lazy-loaded ChromaDB setup
 # --------------------------------------------------
 
@@ -17,10 +14,9 @@ def get_chroma_client():
 
 
 def get_embedding_function():
-    """Lazy-load the embedding model only when needed."""
-    return embedding_functions.SentenceTransformerEmbeddingFunction(
-        model_name="all-MiniLM-L6-v2"
-    )
+    """Use lightweight built-in embedding (no PyTorch/sentence-transformers)."""
+        return embedding_functions.DefaultEmbeddingFunction()
+    
 
 
 def get_collection():
